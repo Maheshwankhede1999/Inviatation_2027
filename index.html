@@ -9,12 +9,17 @@
   <meta property="og:title" content="Mahesh & Nikita — Wedding Invitation" />
   <meta property="og:description" content="Together with their families, Mahesh & Nikita invite you to celebrate their wedding on 11 February 2027 at Balaji Lawns, Bhusawal." />
   <meta property="og:type" content="website" />
+  <!-- IMPORTANT: Replace the URL below with your live GitHub Pages / Netlify URL + preview.jpg -->
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <title>Mahesh & Nikita — Wedding Invitation</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -23,8 +28,8 @@
       --crimson-mid: #6b0814;
       --crimson-bright: #a30f22;
       --gold: #f5d799;
-      --gold-soft: rgba(245, 215, 153, 0.35);
       --cream: #fff8eb;
+      --haldi-maroon: #4a0e17;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -62,7 +67,7 @@
       height: 42px;
       border-radius: 50%;
       border: 1px solid rgba(245, 215, 153, 0.55);
-      background: rgba(18, 2, 4, 0.72);
+      background: rgba(18, 2, 4, 0.78);
       color: var(--gold);
       display: flex;
       align-items: center;
@@ -381,65 +386,40 @@
       transform: translate3d(84%, 0, 0) skewX(-2.5deg);
     }
 
-    /* ================= SCREEN 3: BURGUNDY SILK DETAILS ================= */
-    .details-section {
-      position: relative;
-      padding: 64px 20px calc(72px + var(--safe-bottom));
+    /* ================= COUNTDOWN BAND ================= */
+    .countdown-band {
+      padding: 48px 20px;
       text-align: center;
-      background:
-        radial-gradient(ellipse at 20% 20%, rgba(128, 18, 34, 0.45) 0%, transparent 55%),
-        radial-gradient(ellipse at 85% 45%, rgba(110, 12, 28, 0.4) 0%, transparent 55%),
-        radial-gradient(ellipse at 30% 85%, rgba(135, 20, 38, 0.35) 0%, transparent 55%),
-        linear-gradient(155deg, #210307 0%, #3d0710 38%, #180205 70%, #2c050b 100%);
+      background: linear-gradient(180deg, #0b0103 0%, #240409 100%);
+      border-top: 1px solid rgba(245, 215, 153, 0.15);
     }
 
-    .details-card {
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 40px 24px;
-      border-radius: 18px;
-      background: rgba(18, 3, 6, 0.72);
-      border: 1px solid rgba(245, 215, 153, 0.45);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 6px rgba(18, 3, 6, 0.7),
-        inset 0 0 0 7px rgba(245, 215, 153, 0.2);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .details-card h3 {
-      font-size: clamp(2rem, 8vw, 2.5rem);
-      font-weight: 500;
-      letter-spacing: 0.06em;
+    .countdown-title {
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .card-divider {
-      width: 64px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 14px auto 26px;
+      margin-bottom: 18px;
     }
 
     .countdown {
+      max-width: 400px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 30px;
+      gap: 10px;
     }
 
     .cd-box {
-      padding: 10px 4px;
-      border: 1px solid rgba(245, 215, 153, 0.25);
-      border-radius: 10px;
-      background: rgba(42, 6, 12, 0.45);
+      padding: 12px 4px;
+      border: 1px solid rgba(245, 215, 153, 0.28);
+      border-radius: 12px;
+      background: rgba(42, 6, 12, 0.55);
     }
 
     .cd-num {
       display: block;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 600;
       color: var(--gold);
       line-height: 1.1;
@@ -449,73 +429,207 @@
       font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 248, 235, 0.75);
+      color: rgba(255, 248, 235, 0.78);
     }
 
-    .event-block {
-      margin-bottom: 24px;
-      padding: 16px 14px;
-      border-radius: 12px;
-      background: rgba(255, 248, 235, 0.03);
-      border: 1px solid rgba(245, 215, 153, 0.16);
+    /* ================= HALDI SECTION (MARIGOLD YELLOW THEME) ================= */
+    .haldi-section {
+      position: relative;
+      padding: 68px 20px;
+      text-align: center;
+      color: var(--haldi-maroon);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 247, 204, 0.8) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(242, 169, 34, 0.55) 0%, transparent 55%),
+        linear-gradient(160deg, #fff5cc 0%, #fbd66c 52%, #eaa428 100%);
     }
 
-    .event-block h4 {
-      font-size: 1.15rem;
-      letter-spacing: 0.16em;
+    .haldi-card {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      border-radius: 18px;
+      background: rgba(255, 250, 232, 0.86);
+      border: 1.5px solid rgba(186, 118, 12, 0.45);
+      box-shadow:
+        0 18px 42px rgba(92, 48, 4, 0.18),
+        inset 0 0 0 6px rgba(255, 250, 232, 0.8),
+        inset 0 0 0 7px rgba(212, 138, 14, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .event-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
-    .event-block p {
-      font-size: 1.05rem;
-      line-height: 1.55;
-      color: rgba(255, 248, 235, 0.9);
+    .haldi-card .event-tag {
+      color: #b56507;
+    }
+
+    .haldi-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 10vw, 3.3rem);
+      font-weight: 400;
+      color: var(--haldi-maroon);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .haldi-divider {
+      width: 64px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #c77b0a, transparent);
+      margin: 12px auto 22px;
+    }
+
+    .haldi-info {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #4f1d14;
+      margin-bottom: 18px;
+    }
+
+    .haldi-info strong {
+      font-weight: 700;
+      color: var(--haldi-maroon);
+    }
+
+    .dress-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .dress-badge.haldi-badge {
+      background: rgba(242, 178, 36, 0.24);
+      border: 1px solid rgba(181, 101, 7, 0.45);
+      color: #6e3704;
+    }
+
+    /* ================= WEDDING SECTION (ROYAL CRIMSON THEME) ================= */
+    .wedding-section {
+      position: relative;
+      padding: 68px 20px calc(76px + var(--safe-bottom));
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(128, 18, 34, 0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 45%, rgba(110, 12, 28, 0.4) 0%, transparent 55%),
+        radial-gradient(ellipse at 30% 85%, rgba(135, 20, 38, 0.35) 0%, transparent 55%),
+        linear-gradient(155deg, #210307 0%, #3d0710 38%, #180205 70%, #2c050b 100%);
+    }
+
+    .wedding-card {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 42px 24px;
+      border-radius: 18px;
+      background: rgba(18, 3, 6, 0.74);
+      border: 1px solid rgba(245, 215, 153, 0.45);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 6px rgba(18, 3, 6, 0.7),
+        inset 0 0 0 7px rgba(245, 215, 153, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .wedding-card .event-tag {
+      color: var(--gold);
+    }
+
+    .wedding-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 10vw, 3.3rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .card-divider {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 12px auto 22px;
+    }
+
+    .wedding-info {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: rgba(255, 248, 235, 0.92);
+      margin-bottom: 18px;
+    }
+
+    .dress-badge.wedding-badge {
+      background: rgba(245, 215, 153, 0.12);
+      border: 1px solid rgba(245, 215, 153, 0.45);
+      color: var(--gold);
+      margin-bottom: 26px;
     }
 
     .venue-box {
-      margin: 26px 0 28px;
+      margin: 0 0 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(245, 215, 153, 0.18);
     }
 
     .venue-box h4 {
-      font-size: 0.9rem;
-      letter-spacing: 0.2em;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 6px;
     }
 
     .venue-box p {
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       color: var(--cream);
     }
 
     .action-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .gold-btn {
-      flex: 1 1 130px;
-      display: inline-block;
-      padding: 12px 18px;
+      flex: 1 1 125px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
       border: 1px solid var(--gold);
       border-radius: 999px;
+      background: transparent;
       color: var(--gold);
       text-decoration: none;
-      letter-spacing: 0.16em;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: background 0.25s ease, color 0.25s ease;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
     }
 
     .gold-btn.primary {
+      flex: 1 1 100%;
       background: var(--gold);
       color: #1c0306;
+      margin-top: 4px;
     }
 
     .gold-btn:active {
@@ -530,13 +644,11 @@
 
   <!-- Floating Mute / Unmute Button -->
   <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
-    <!-- Sound On Icon -->
     <svg id="iconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
     </svg>
-    <!-- Sound Off Icon -->
     <svg id="iconOff" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <line x1="23" y1="9" x2="17" y2="15"></line>
@@ -592,36 +704,46 @@
     <div class="scroll-hint">Scroll for details ↓</div>
   </section>
 
-  <!-- SCREEN 3: EVENT DETAILS & RSVP -->
-  <section class="details-section">
-    <div class="details-card">
-      <h3>The Celebration</h3>
+  <!-- COUNTDOWN BAND -->
+  <section class="countdown-band">
+    <div class="countdown-title">Counting Down To Forever</div>
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label">Days</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Hours</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-label">Mins</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">Secs</span></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3A: HALDI SECTION (YELLOW MARIGOLD THEME) -->
+  <section class="haldi-section">
+    <div class="haldi-card">
+      <div class="event-tag">Event One</div>
+      <h3>Haldi Ceremony</h3>
+      <div class="haldi-divider"></div>
+      <p class="haldi-info">
+        <strong>Wednesday, 10 February 2027</strong><br />
+        Evening — 06:00 PM onwards<br />
+        Balaji Lawns, Bhusawal
+      </p>
+      <div class="dress-badge haldi-badge">
+        ✦ Dress Code: Shades of Yellow &amp; Floral
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3B: WEDDING SECTION (ROYAL CRIMSON & GOLD THEME) -->
+  <section class="wedding-section">
+    <div class="wedding-card">
+      <div class="event-tag">Event Two</div>
+      <h3>The Wedding</h3>
       <div class="card-divider"></div>
-
-      <!-- Live Countdown to 11 Feb 2027 -->
-      <div class="countdown" id="countdown">
-        <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label">Days</span></div>
-        <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Hours</span></div>
-        <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-label">Mins</span></div>
-        <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">Secs</span></div>
-      </div>
-
-      <!-- Haldi -->
-      <div class="event-block">
-        <h4>Haldi Ceremony</h4>
-        <p>
-          Wednesday, 10 February 2027<br />
-          Morning — 06:00 PM onwards
-        </p>
-      </div>
-
-      <!-- Wedding -->
-      <div class="event-block">
-        <h4>The Wedding</h4>
-        <p>
-          Thursday, 11 February 2027<br />
-          Muhurat — 12:30 PM onwards
-        </p>
+      <p class="wedding-info">
+        <strong>Thursday, 11 February 2027</strong><br />
+        Muhurat — 12:30 PM onwards
+      </p>
+      <div class="dress-badge wedding-badge">
+        ✦ Dress Code: Traditional / Ethnic Wear
       </div>
 
       <div class="venue-box">
@@ -638,14 +760,16 @@
         >
           View Map
         </a>
-        <!-- Replace 91XXXXXXXXXX with your WhatsApp number -->
+        <button class="gold-btn" id="calendarBtn" type="button">
+          Add to Calendar
+        </button>
         <a
           class="gold-btn primary"
           href="https://wa.me/918554010356?text=Hi!%20We%20are%20excited%20to%20RSVP%20for%20Mahesh%20%26%20Nikita's%20Wedding%20on%2011%20Feb%202027!"
           target="_blank"
           rel="noopener"
         >
-          RSVP
+          RSVP on WhatsApp
         </a>
       </div>
     </div>
@@ -661,6 +785,7 @@
     const musicToggle = document.getElementById('musicToggle');
     const iconOn = document.getElementById('iconOn');
     const iconOff = document.getElementById('iconOff');
+    const calendarBtn = document.getElementById('calendarBtn');
 
     let width, height, dpr;
     let particles = [];
@@ -669,25 +794,17 @@
 
     const colors = ['#ff1e38', '#c40b20', '#7a0513', '#ff6b7d', '#ffd79a', '#9e0919'];
 
-    function startMusicWithFade() {
-      bgMusic.volume = 0;
+    function startMusic() {
+      bgMusic.muted = false;
+      bgMusic.volume = 0.85;
       const playPromise = bgMusic.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
+          isMuted = false;
+          iconOn.style.display = 'block';
+          iconOff.style.display = 'none';
           musicToggle.classList.add('visible');
-          // Smooth 2-second fade-in
-          let vol = 0;
-          const fadeInterval = setInterval(() => {
-            if (isMuted) {
-              clearInterval(fadeInterval);
-              return;
-            }
-            vol = Math.min(0.85, vol + 0.05);
-            bgMusic.volume = vol;
-            if (vol >= 0.85) clearInterval(fadeInterval);
-          }, 100);
         }).catch(() => {
-          // If browser blocks playback, still show toggle so guest can tap to play
           isMuted = true;
           iconOn.style.display = 'none';
           iconOff.style.display = 'block';
@@ -703,6 +820,7 @@
         iconOn.style.display = 'none';
         iconOff.style.display = 'block';
       } else {
+        bgMusic.muted = false;
         bgMusic.volume = 0.85;
         bgMusic.play().catch(() => {});
         iconOn.style.display = 'block';
@@ -743,8 +861,7 @@
       promptEl.classList.add('hidden');
       document.body.classList.remove('locked');
 
-      // Start music directly inside the user interaction handler (iOS/Android requirement)
-      startMusicWithFade();
+      startMusic();
 
       const cx = width / 2;
       const cy = height / 2;
@@ -800,15 +917,19 @@
       }
     }
 
-    // Tap / Click to reveal
+    // Use click only (avoids iOS/Android blocking audio on touchstart)
     canvas.addEventListener('click', triggerReveal);
-    canvas.addEventListener('touchstart', triggerReveal, { passive: true });
 
-    // Microphone Blow Detection (unlocks audio on button click for iOS)
+    // Microphone Blow Detection (unlocks audio on button click for iOS/Android)
     micBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
-      // Prime audio element on user tap so iOS allows playback when blow is detected
-      bgMusic.load();
+      bgMusic.muted = true;
+      bgMusic.play().then(() => {
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
+        bgMusic.muted = false;
+      }).catch(() => {});
+
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         micBtn.textContent = 'Blow into your mic now...';
@@ -837,6 +958,44 @@
         checkBlow();
       } catch {
         micBtn.textContent = 'Mic unavailable — tap anywhere';
+      }
+    });
+
+    // Smart Add to Calendar (Apple Calendar on iOS, Google Calendar on Android/Desktop)
+    calendarBtn.addEventListener('click', () => {
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isIOS) {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Mahesh & Nikita Wedding//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:20270211T070000Z',
+          'DTEND:20270211T113000Z',
+          'SUMMARY:Mahesh & Nikita Wedding',
+          'DESCRIPTION:Join us to celebrate the wedding of Mahesh & Nikita!',
+          'LOCATION:Balaji Lawns, Bhusawal, Maharashtra',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Mahesh-Nikita-Wedding.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      } else {
+        const gcalUrl =
+          'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+          '&text=' + encodeURIComponent('Mahesh & Nikita Wedding') +
+          '&dates=20270211T070000Z/20270211T113000Z' +
+          '&details=' + encodeURIComponent('Join us to celebrate the wedding of Mahesh & Nikita!') +
+          '&location=' + encodeURIComponent('Balaji Lawns, Bhusawal, Maharashtra');
+        window.open(gcalUrl, '_blank', 'noopener');
       }
     });
 
