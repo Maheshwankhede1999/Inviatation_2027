@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#120204" />
 
-  <!-- WhatsApp / Social Share Preview -->
+  <!-- WhatsApp / Social Share Preview (Fixed to direct GitHub Pages image URL) -->
   <meta property="og:title" content="Mahesh & Nikita — Wedding Invitation" />
   <meta property="og:description" content="Together with their families, Mahesh & Nikita invite you to celebrate their wedding on 11 February 2027 at Balaji Lawns, Bhusawal." />
   <meta property="og:type" content="website" />
-  <!-- IMPORTANT: Replace the URL below with your live GitHub Pages / Netlify URL + preview.jpg -->
-  <meta property="og:image" content="https://github.com/Maheshwankhede1999/Inviatation_2027/blob/main/whatsapp_image.jpg" />
+  <meta property="og:url" content="https://maheshwankhede1999.github.io/Inviatation_2027/" />
+  <meta property="og:image" content="https://maheshwankhede1999.github.io/Inviatation_2027/whatsapp_image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -19,7 +19,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -28,6 +28,7 @@
       --crimson-mid: #6b0814;
       --crimson-bright: #a30f22;
       --gold: #f5d799;
+      --gold-rich: #d4af37;
       --cream: #fff8eb;
       --haldi-maroon: #4a0e17;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -49,6 +50,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       overflow-x: hidden;
       scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
     }
 
     body.locked {
@@ -67,7 +69,7 @@
       height: 42px;
       border-radius: 50%;
       border: 1px solid rgba(245, 215, 153, 0.55);
-      background: rgba(18, 2, 4, 0.78);
+      background: rgba(18, 2, 4, 0.8);
       color: var(--gold);
       display: flex;
       align-items: center;
@@ -89,7 +91,7 @@
       transform: scale(0.92);
     }
 
-    /* ================= SCREEN 1: GLITTER VEIL ================= */
+    /* ================= SCREEN 1: LIVE GLITTER VEIL ================= */
     #glitterCanvas {
       position: fixed;
       inset: 0;
@@ -108,7 +110,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: calc(14dvh + var(--safe-top)) 24px calc(12dvh + var(--safe-bottom));
+      padding: calc(13dvh + var(--safe-top)) 24px calc(11dvh + var(--safe-bottom));
       text-align: center;
       pointer-events: none;
       transition: opacity 0.7s ease;
@@ -120,12 +122,15 @@
     }
 
     .prompt-top {
-      font-size: clamp(1rem, 4.2vw, 1.2rem);
-      letter-spacing: 0.12em;
-      line-height: 1.5;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.82rem, 3.3vw, 0.98rem);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 1.7;
       color: var(--cream);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
-      max-width: 280px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+      max-width: 300px;
     }
 
     .prompt-bottom {
@@ -136,31 +141,35 @@
     }
 
     .prompt-bottom h2 {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.5rem, 10vw, 3.2rem);
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(2.8rem, 11vw, 3.6rem);
       font-weight: 400;
       color: var(--cream);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.95), 0 0 18px rgba(245, 215, 153, 0.4);
     }
 
     .prompt-bottom p {
-      font-style: italic;
-      font-size: 1.05rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--gold);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     .mic-btn {
-      margin-top: 14px;
+      margin-top: 16px;
       pointer-events: auto;
-      background: rgba(18, 2, 4, 0.72);
+      background: rgba(18, 2, 4, 0.74);
       border: 1px solid rgba(245, 215, 153, 0.65);
       color: var(--gold);
-      padding: 9px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       cursor: pointer;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -263,7 +272,7 @@
       position: relative;
       z-index: 5;
       text-align: center;
-      padding: calc(56px + var(--safe-top)) 24px 0;
+      padding: calc(54px + var(--safe-top)) 24px 0;
       max-width: 480px;
     }
 
@@ -280,49 +289,55 @@
     .revealed .fade-item:nth-child(5) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 2.4s; }
 
     .subtitle {
-      font-size: clamp(0.8rem, 3.2vw, 0.95rem);
-      letter-spacing: 0.18em;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.68rem, 2.6vw, 0.78rem);
+      font-weight: 500;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .couple-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3rem, 12vw, 4.4rem);
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(3.3rem, 13vw, 4.8rem);
       font-weight: 400;
-      line-height: 1.08;
+      line-height: 1.05;
       color: var(--cream);
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75), 0 0 16px rgba(245, 215, 153, 0.35);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75), 0 0 18px rgba(245, 215, 153, 0.35);
       margin-bottom: 10px;
     }
 
     .couple-names .amp {
       display: inline-block;
       color: var(--gold);
-      font-size: 0.78em;
-      margin: 0 6px;
+      font-size: 0.76em;
+      margin: 0 4px;
     }
 
     .invite-line {
+      font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1rem, 4vw, 1.15rem);
+      font-size: clamp(1.05rem, 4.2vw, 1.2rem);
       color: rgba(255, 248, 235, 0.9);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .date-line {
-      font-size: clamp(1.25rem, 5vw, 1.55rem);
-      letter-spacing: 0.24em;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+      letter-spacing: 0.28em;
       font-weight: 600;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .venue-line {
-      font-size: clamp(0.92rem, 3.6vw, 1.05rem);
-      letter-spacing: 0.08em;
-      color: rgba(255, 248, 235, 0.88);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.72rem, 2.8vw, 0.82rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 248, 235, 0.84);
     }
 
     .scroll-hint {
@@ -331,8 +346,9 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 6;
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
       opacity: 0;
@@ -388,18 +404,19 @@
 
     /* ================= COUNTDOWN BAND ================= */
     .countdown-band {
-      padding: 48px 20px;
+      padding: 50px 20px;
       text-align: center;
       background: linear-gradient(180deg, #0b0103 0%, #240409 100%);
       border-top: 1px solid rgba(245, 215, 153, 0.15);
     }
 
     .countdown-title {
-      font-size: 0.85rem;
-      letter-spacing: 0.24em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .countdown {
@@ -411,7 +428,7 @@
     }
 
     .cd-box {
-      padding: 12px 4px;
+      padding: 14px 4px;
       border: 1px solid rgba(245, 215, 153, 0.28);
       border-radius: 12px;
       background: rgba(42, 6, 12, 0.55);
@@ -419,53 +436,104 @@
 
     .cd-num {
       display: block;
-      font-size: 1.55rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
       font-weight: 600;
       color: var(--gold);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .cd-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: rgba(255, 248, 235, 0.78);
+    }
+
+    /* ================= FLORAL DECORATIONS ================= */
+    .floral-header {
+      width: 170px;
+      height: auto;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .corner-flower {
+      position: absolute;
+      width: 76px;
+      height: 76px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* Subtle Falling Petals */
+    .petals-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      border-radius: 65% 35% 65% 35% / 60% 40% 60% 40%;
+      opacity: 0.55;
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.5; }
+      100% { transform: translate3d(35px, 520px, 0) rotate(260deg); opacity: 0; }
     }
 
     /* ================= HALDI SECTION (MARIGOLD YELLOW THEME) ================= */
     .haldi-section {
       position: relative;
-      padding: 68px 20px;
+      padding: 72px 20px;
       text-align: center;
       color: var(--haldi-maroon);
+      overflow: hidden;
       background:
-        radial-gradient(circle at 15% 20%, rgba(255, 247, 204, 0.8) 0%, transparent 50%),
+        radial-gradient(circle at 15% 20%, rgba(255, 247, 204, 0.85) 0%, transparent 50%),
         radial-gradient(circle at 85% 80%, rgba(242, 169, 34, 0.55) 0%, transparent 55%),
-        linear-gradient(160deg, #fff5cc 0%, #fbd66c 52%, #eaa428 100%);
+        linear-gradient(160deg, #fff6cf 0%, #fbd66c 52%, #e8a020 100%);
     }
 
     .haldi-card {
+      position: relative;
+      z-index: 2;
       max-width: 460px;
       margin: 0 auto;
-      padding: 40px 24px;
+      padding: 46px 26px 42px;
       border-radius: 18px;
-      background: rgba(255, 250, 232, 0.86);
+      background: rgba(255, 251, 236, 0.9);
       border: 1.5px solid rgba(186, 118, 12, 0.45);
       box-shadow:
         0 18px 42px rgba(92, 48, 4, 0.18),
-        inset 0 0 0 6px rgba(255, 250, 232, 0.8),
+        inset 0 0 0 6px rgba(255, 251, 236, 0.85),
         inset 0 0 0 7px rgba(212, 138, 14, 0.35);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
 
     .event-tag {
+      font-family: 'Montserrat', sans-serif;
       display: inline-block;
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
+      font-size: 0.66rem;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 8px;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
     .haldi-card .event-tag {
@@ -473,41 +541,45 @@
     }
 
     .haldi-card h3 {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.6rem, 10vw, 3.3rem);
-      font-weight: 400;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 6.5vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--haldi-maroon);
-      line-height: 1.1;
+      line-height: 1.2;
       margin-bottom: 8px;
     }
 
     .haldi-divider {
-      width: 64px;
+      width: 68px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, #c77b0a, transparent);
       margin: 12px auto 22px;
     }
 
     .haldi-info {
-      font-size: 1.12rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
       line-height: 1.65;
       color: #4f1d14;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
     .haldi-info strong {
-      font-weight: 700;
+      font-weight: 600;
       color: var(--haldi-maroon);
     }
 
     .dress-badge {
+      font-family: 'Montserrat', sans-serif;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 18px;
+      gap: 6px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       font-weight: 600;
     }
@@ -521,8 +593,9 @@
     /* ================= WEDDING SECTION (ROYAL CRIMSON THEME) ================= */
     .wedding-section {
       position: relative;
-      padding: 68px 20px calc(76px + var(--safe-bottom));
+      padding: 72px 20px calc(78px + var(--safe-bottom));
       text-align: center;
+      overflow: hidden;
       background:
         radial-gradient(ellipse at 20% 20%, rgba(128, 18, 34, 0.45) 0%, transparent 55%),
         radial-gradient(ellipse at 85% 45%, rgba(110, 12, 28, 0.4) 0%, transparent 55%),
@@ -531,16 +604,18 @@
     }
 
     .wedding-card {
+      position: relative;
+      z-index: 2;
       max-width: 460px;
       margin: 0 auto;
-      padding: 42px 24px;
+      padding: 48px 26px 44px;
       border-radius: 18px;
-      background: rgba(18, 3, 6, 0.74);
-      border: 1px solid rgba(245, 215, 153, 0.45);
+      background: rgba(18, 3, 6, 0.78);
+      border: 1px solid rgba(245, 215, 153, 0.48);
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 6px rgba(18, 3, 6, 0.7),
-        inset 0 0 0 7px rgba(245, 215, 153, 0.2);
+        inset 0 0 0 6px rgba(18, 3, 6, 0.72),
+        inset 0 0 0 7px rgba(245, 215, 153, 0.22);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -550,51 +625,56 @@
     }
 
     .wedding-card h3 {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.6rem, 10vw, 3.3rem);
-      font-weight: 400;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 6.5vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--cream);
-      line-height: 1.1;
+      line-height: 1.2;
       margin-bottom: 8px;
     }
 
     .card-divider {
-      width: 64px;
+      width: 68px;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       margin: 12px auto 22px;
     }
 
     .wedding-info {
-      font-size: 1.12rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
       line-height: 1.65;
       color: rgba(255, 248, 235, 0.92);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .dress-badge.wedding-badge {
       background: rgba(245, 215, 153, 0.12);
       border: 1px solid rgba(245, 215, 153, 0.45);
       color: var(--gold);
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .venue-box {
       margin: 0 0 28px;
-      padding-top: 20px;
+      padding-top: 22px;
       border-top: 1px solid rgba(245, 215, 153, 0.18);
     }
 
     .venue-box h4 {
-      font-size: 0.85rem;
-      letter-spacing: 0.22em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 6px;
     }
 
     .venue-box p {
-      font-size: 1.14rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
       color: var(--cream);
     }
 
@@ -606,21 +686,21 @@
     }
 
     .gold-btn {
-      flex: 1 1 125px;
+      flex: 1 1 130px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border: 1px solid var(--gold);
       border-radius: 999px;
       background: transparent;
       color: var(--gold);
       text-decoration: none;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Montserrat', sans-serif;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
     }
@@ -639,7 +719,7 @@
 </head>
 <body class="locked">
 
-  <!-- BACKGROUND MUSIC: Place your MP3 file in the same folder named "music.mp3" -->
+  <!-- BACKGROUND MUSIC -->
   <audio id="bgMusic" src="music.mp3" loop preload="auto" playsinline></audio>
 
   <!-- Floating Mute / Unmute Button -->
@@ -656,7 +736,7 @@
     </svg>
   </button>
 
-  <!-- SCREEN 1: GLITTER CANVAS & PROMPT -->
+  <!-- SCREEN 1: LIVE GLITTER CANVAS & PROMPT -->
   <canvas id="glitterCanvas"></canvas>
 
   <div class="glitter-prompt" id="glitterPrompt">
@@ -715,9 +795,79 @@
     </div>
   </section>
 
-  <!-- SCREEN 3A: HALDI SECTION (YELLOW MARIGOLD THEME) -->
+  <!-- SCREEN 3A: HALDI SECTION (MARIGOLD FLOWERS + YELLOW THEME) -->
   <section class="haldi-section">
+    <!-- Gently Drifting Marigold Petals -->
+    <div class="petals-layer" aria-hidden="true">
+      <span class="petal" style="left:8%; width:12px; height:16px; background:#f59e0b; animation-duration:9s; animation-delay:0s;"></span>
+      <span class="petal" style="left:24%; width:10px; height:14px; background:#ea580c; animation-duration:11s; animation-delay:2s;"></span>
+      <span class="petal" style="left:48%; width:13px; height:17px; background:#fbbf24; animation-duration:8.5s; animation-delay:1s;"></span>
+      <span class="petal" style="left:72%; width:11px; height:15px; background:#f97316; animation-duration:10.5s; animation-delay:3.5s;"></span>
+      <span class="petal" style="left:88%; width:12px; height:16px; background:#f59e0b; animation-duration:9.5s; animation-delay:1.5s;"></span>
+    </div>
+
     <div class="haldi-card">
+      <!-- Marigold Corner Flowers -->
+      <svg class="corner-flower corner-tl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 68 C16 44, 34 26, 62 18" stroke="#3f6a34" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="46" cy="25" rx="11" ry="5" transform="rotate(-25 46 25)" fill="#4d7c3f"/>
+        <ellipse cx="22" cy="48" rx="11" ry="5" transform="rotate(-68 22 48)" fill="#5d9149"/>
+        <ellipse cx="64" cy="18" rx="9" ry="4" transform="rotate(-10 64 18)" fill="#4d7c3f"/>
+        <!-- Main Marigold Blossom -->
+        <g transform="translate(28, 28)">
+          <circle r="15" fill="#ea580c"/>
+          <circle r="12" fill="#f59e0b"/>
+          <circle cx="-6" cy="-5" r="5" fill="#fbbf24"/>
+          <circle cx="6" cy="-5" r="5" fill="#fbbf24"/>
+          <circle cx="-6" cy="5" r="5" fill="#fbbf24"/>
+          <circle cx="6" cy="5" r="5" fill="#fbbf24"/>
+          <circle cx="0" cy="-7" r="5" fill="#f59e0b"/>
+          <circle cx="0" cy="7" r="5" fill="#f59e0b"/>
+          <circle r="5" fill="#d97706"/>
+          <circle r="2.2" fill="#fef08a"/>
+        </g>
+        <!-- Small Accent Blossom -->
+        <g transform="translate(52, 16) scale(0.55)">
+          <circle r="12" fill="#f59e0b"/>
+          <circle r="8" fill="#fde047"/>
+          <circle r="3.5" fill="#ea580c"/>
+        </g>
+      </svg>
+      <svg class="corner-flower corner-tr" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 68 C16 44, 34 26, 62 18" stroke="#3f6a34" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="46" cy="25" rx="11" ry="5" transform="rotate(-25 46 25)" fill="#4d7c3f"/>
+        <ellipse cx="22" cy="48" rx="11" ry="5" transform="rotate(-68 22 48)" fill="#5d9149"/>
+        <g transform="translate(28, 28)">
+          <circle r="15" fill="#ea580c"/>
+          <circle r="12" fill="#f59e0b"/>
+          <circle cx="-6" cy="-5" r="5" fill="#fbbf24"/>
+          <circle cx="6" cy="-5" r="5" fill="#fbbf24"/>
+          <circle cx="-6" cy="5" r="5" fill="#fbbf24"/>
+          <circle cx="6" cy="5" r="5" fill="#fbbf24"/>
+          <circle r="5" fill="#d97706"/>
+          <circle r="2.2" fill="#fef08a"/>
+        </g>
+        <g transform="translate(52, 16) scale(0.55)">
+          <circle r="12" fill="#f59e0b"/>
+          <circle r="8" fill="#fde047"/>
+          <circle r="3.5" fill="#ea580c"/>
+        </g>
+      </svg>
+
+      <!-- Top Marigold Garland Ornament -->
+      <svg class="floral-header" viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 24 Q110 4 202 24" stroke="#b56507" stroke-width="1.2" opacity="0.6"/>
+        <ellipse cx="64" cy="18" rx="10" ry="4" transform="rotate(-15 64 18)" fill="#4d7c3f"/>
+        <ellipse cx="156" cy="18" rx="10" ry="4" transform="rotate(15 156 18)" fill="#4d7c3f"/>
+        <circle cx="84" cy="18" r="7" fill="#f59e0b"/>
+        <circle cx="84" cy="18" r="3.5" fill="#fde047"/>
+        <circle cx="136" cy="18" r="7" fill="#f59e0b"/>
+        <circle cx="136" cy="18" r="3.5" fill="#fde047"/>
+        <circle cx="110" cy="17" r="11" fill="#ea580c"/>
+        <circle cx="110" cy="17" r="8" fill="#fbbf24"/>
+        <circle cx="110" cy="17" r="3.5" fill="#d97706"/>
+      </svg>
+
       <div class="event-tag">Event One</div>
       <h3>Haldi Ceremony</h3>
       <div class="haldi-divider"></div>
@@ -732,9 +882,58 @@
     </div>
   </section>
 
-  <!-- SCREEN 3B: WEDDING SECTION (ROYAL CRIMSON & GOLD THEME) -->
+  <!-- SCREEN 3B: WEDDING SECTION (ROYAL ROSES + CRIMSON & GOLD THEME) -->
   <section class="wedding-section">
+    <!-- Gently Drifting Crimson Rose Petals -->
+    <div class="petals-layer" aria-hidden="true">
+      <span class="petal" style="left:12%; width:11px; height:15px; background:#b91c34; animation-duration:10s; animation-delay:0.5s;"></span>
+      <span class="petal" style="left:36%; width:10px; height:14px; background:#e11d48; animation-duration:12s; animation-delay:2.5s;"></span>
+      <span class="petal" style="left:62%; width:12px; height:16px; background:#9f1239; animation-duration:9.5s; animation-delay:1s;"></span>
+      <span class="petal" style="left:84%; width:10px; height:14px; background:#d4af37; animation-duration:11s; animation-delay:3s;"></span>
+    </div>
+
     <div class="wedding-card">
+      <!-- Royal Rose & Gold Botanical Corners -->
+      <svg class="corner-flower corner-tl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 70 C18 42, 36 24, 68 16" stroke="#d4af37" stroke-width="1.4" opacity="0.85"/>
+        <ellipse cx="48" cy="23" rx="11" ry="4.5" transform="rotate(-22 48 23)" fill="#d4af37" opacity="0.55"/>
+        <ellipse cx="21" cy="50" rx="11" ry="4.5" transform="rotate(-68 21 50)" fill="#d4af37" opacity="0.55"/>
+        <ellipse cx="64" cy="17" rx="8" ry="3.5" transform="rotate(-10 64 17)" fill="#f5d799" opacity="0.7"/>
+        <!-- Crimson Rose -->
+        <g transform="translate(27, 27)">
+          <circle r="14" fill="#881337"/>
+          <path d="M-9 -2 C-9 -10, 8 -10, 9 -1 C10 7, -5 10, -8 4" fill="#be123c"/>
+          <path d="M-5 -2 C-5 -7, 5 -7, 5 0 C5 5, -3 6, -4 2" fill="#e11d48"/>
+          <circle r="3" fill="#fda4af" opacity="0.7"/>
+        </g>
+        <!-- Small Gold Bud -->
+        <circle cx="52" cy="15" r="4" fill="#f5d799" opacity="0.85"/>
+      </svg>
+      <svg class="corner-flower corner-tr" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 70 C18 42, 36 24, 68 16" stroke="#d4af37" stroke-width="1.4" opacity="0.85"/>
+        <ellipse cx="48" cy="23" rx="11" ry="4.5" transform="rotate(-22 48 23)" fill="#d4af37" opacity="0.55"/>
+        <ellipse cx="21" cy="50" rx="11" ry="4.5" transform="rotate(-68 21 50)" fill="#d4af37" opacity="0.55"/>
+        <g transform="translate(27, 27)">
+          <circle r="14" fill="#881337"/>
+          <path d="M-9 -2 C-9 -10, 8 -10, 9 -1 C10 7, -5 10, -8 4" fill="#be123c"/>
+          <path d="M-5 -2 C-5 -7, 5 -7, 5 0 C5 5, -3 6, -4 2" fill="#e11d48"/>
+          <circle r="3" fill="#fda4af" opacity="0.7"/>
+        </g>
+        <circle cx="52" cy="15" r="4" fill="#f5d799" opacity="0.85"/>
+      </svg>
+
+      <!-- Top Rose & Gold Crest -->
+      <svg class="floral-header" viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 24 Q110 5 198 24" stroke="#f5d799" stroke-width="1" opacity="0.65"/>
+        <ellipse cx="70" cy="19" rx="10" ry="3.8" transform="rotate(-14 70 19)" fill="#d4af37" opacity="0.65"/>
+        <ellipse cx="150" cy="19" rx="10" ry="3.8" transform="rotate(14 150 19)" fill="#d4af37" opacity="0.65"/>
+        <circle cx="90" cy="18" r="5" fill="#f5d799" opacity="0.85"/>
+        <circle cx="130" cy="18" r="5" fill="#f5d799" opacity="0.85"/>
+        <circle cx="110" cy="17" r="10.5" fill="#9f1239"/>
+        <circle cx="110" cy="17" r="6.8" fill="#e11d48"/>
+        <circle cx="110" cy="17" r="2.6" fill="#f5d799"/>
+      </svg>
+
       <div class="event-tag">Event Two</div>
       <h3>The Wedding</h3>
       <div class="card-divider"></div>
@@ -789,10 +988,11 @@
 
     let width, height, dpr;
     let particles = [];
+    let sparkles = [];
     let isRevealed = false;
     let isMuted = false;
 
-    const colors = ['#ff1e38', '#c40b20', '#7a0513', '#ff6b7d', '#ffd79a', '#9e0919'];
+    const colors = ['#ff1e38', '#d90b24', '#8a0616', '#ff6b7d', '#ffd79a', '#b3091e', '#fff0d1'];
 
     function startMusic() {
       bgMusic.muted = false;
@@ -840,19 +1040,48 @@
 
     function initParticles() {
       particles = [];
-      const count = Math.min(2000, Math.floor((width * height) / 280));
+      sparkles = [];
+      const count = Math.min(2200, Math.floor((width * height) / 260));
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 2.2 + 0.7,
+          r: Math.random() * 2.1 + 0.65,
           color: colors[Math.floor(Math.random() * colors.length)],
-          alpha: Math.random() * 0.6 + 0.4,
-          twinkle: Math.random() * 0.05 + 0.02,
+          baseAlpha: Math.random() * 0.55 + 0.35,
+          alpha: 0.8,
+          speed: Math.random() * 0.004 + 0.0015,
+          phase: Math.random() * Math.PI * 2,
           vx: 0,
           vy: 0
         });
       }
+      // Live 4-point specular star glints
+      for (let j = 0; j < 42; j++) {
+        sparkles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 5.5 + 3.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.0045 + 0.0025
+        });
+      }
+    }
+
+    function drawStarSparkle(x, y, size, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      ctx.fillStyle = '#fff5dc';
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.quadraticCurveTo(0, 0, size, 0);
+      ctx.quadraticCurveTo(0, 0, 0, size);
+      ctx.quadraticCurveTo(0, 0, -size, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -size);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
     }
 
     function triggerReveal() {
@@ -878,25 +1107,42 @@
       }, 320);
     }
 
-    function animate() {
+    function animate(now) {
       ctx.clearRect(0, 0, width, height);
 
       if (!isRevealed) {
-        ctx.fillStyle = '#240206';
+        // Deep ruby velvet base + slow moving diagonal light sheen
+        const grad = ctx.createRadialGradient(
+          width * 0.5 + Math.sin(now * 0.0007) * 60,
+          height * 0.45 + Math.cos(now * 0.0006) * 50,
+          20,
+          width * 0.5,
+          height * 0.5,
+          Math.max(width, height) * 0.85
+        );
+        grad.addColorStop(0, '#4f0410');
+        grad.addColorStop(0.55, '#2b0208');
+        grad.addColorStop(1, '#140103');
+        ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
       }
 
+      // Sweeping shimmer wave position
+      const wavePos = ((now * 0.16) % (width + height + 300)) - 150;
+
       let activeCount = 0;
-      const now = Date.now();
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (isRevealed) {
           p.x += p.vx;
           p.y += p.vy;
-          p.alpha -= 0.016;
+          p.alpha -= 0.017;
         } else {
-          p.alpha += Math.sin(now * p.twinkle + i) * 0.025;
-          p.alpha = Math.max(0.25, Math.min(1, p.alpha));
+          // Live twinkle + diagonal light shimmer boost
+          const twinkle = (Math.sin(now * p.speed + p.phase) + 1) * 0.5;
+          const distToWave = Math.abs((p.x + p.y) - wavePos);
+          const waveBoost = distToWave < 95 ? (1 - distToWave / 95) * 0.55 : 0;
+          p.alpha = Math.min(1, p.baseAlpha * (0.35 + twinkle * 0.75) + waveBoost);
         }
 
         if (p.alpha > 0.01) {
@@ -909,6 +1155,22 @@
         }
       }
       ctx.globalAlpha = 1;
+
+      // Render live 4-point star sparkles before reveal
+      if (!isRevealed) {
+        for (let j = 0; j < sparkles.length; j++) {
+          const s = sparkles[j];
+          const pulse = Math.sin(now * s.speed + s.phase);
+          if (pulse > 0.25) {
+            const intensity = (pulse - 0.25) / 0.75;
+            drawStarSparkle(s.x, s.y, s.size * intensity, intensity * 0.95);
+          } else if (pulse < -0.98) {
+            // Relocate star glint randomly for organic live shimmer
+            s.x = Math.random() * width;
+            s.y = Math.random() * height;
+          }
+        }
+      }
 
       if (!isRevealed || activeCount > 0) {
         requestAnimationFrame(animate);
@@ -1019,7 +1281,7 @@
 
     window.addEventListener('resize', resize);
     resize();
-    animate();
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
