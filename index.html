@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#120204" />
 
   <!-- Bespoke M & N Gold Monogram Favicon -->
@@ -1266,6 +1266,8 @@
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
     const rsvpStatus = document.getElementById('rsvpStatus');
+    const guestNameInput = document.getElementById('guestName');
+    const guestNoteInput = document.getElementById('guestNote');
 
     /* ================= ENGLISH / MARATHI TRANSLATIONS ================= */
     const translations = {
@@ -1274,6 +1276,8 @@
         promptTitle: 'Blow on the glitter',
         promptSub: 'or tap anywhere',
         micBtn: 'Enable Mic to Blow',
+        micListening: 'Blow into your mic now...',
+        micUnavailable: 'Mic unavailable — tap anywhere',
         subtitle: 'Together with their families',
         groom: 'Mahesh',
         bride: 'Nikita',
@@ -1303,6 +1307,7 @@
         rsvpHeading: 'RSVP',
         rsvpSub: 'Kindly confirm your presence to help us plan',
         lblName: 'Your Name / Family Name',
+        phName: 'e.g. Patil Family',
         lblCount: 'Number of Guests',
         lblEvents: 'Events Attending',
         optBoth: 'Both — Haldi & Wedding',
@@ -1310,9 +1315,11 @@
         optHaldi: 'Haldi Only (10 Feb)',
         optNo: 'Unable to Attend',
         lblNote: 'Blessings or Note (Optional)',
+        phNote: 'Wishing you both a lifetime of happiness!',
         btnSubmitRsvp: 'Confirm Attendance',
         rsvpSending: 'Sending...',
         rsvpSuccess: 'Thank you! Your RSVP has been recorded.',
+        rsvpFallback: 'Opening WhatsApp to confirm your RSVP...',
         footerNote: 'We look forward to celebrating with you'
       },
       mr: {
@@ -1320,6 +1327,8 @@
         promptTitle: 'पडद्यावर फुंकर मारा',
         promptSub: 'किंवा स्क्रीनवर कुठेही टॅप करा',
         micBtn: 'फुंकर मारण्यासाठी माईक सुरू करा',
+        micListening: 'आता माईकवर फुंकर मारा...',
+        micUnavailable: 'माईक उपलब्ध नाही — कुठेही टॅप करा',
         subtitle: 'सहपरिवार सप्रेम निमंत्रण',
         groom: 'महेश',
         bride: 'निकिता',
@@ -1349,6 +1358,7 @@
         rsvpHeading: 'उपस्थिती नोंदवा (RSVP)',
         rsvpSub: 'कृपया आपली उपस्थिती कळवून आम्हाला नियोजनास मदत करा',
         lblName: 'आपले नाव / कुटुंबाचे नाव',
+        phName: 'उदा. पाटील परिवार',
         lblCount: 'एकूण सदस्य संख्या',
         lblEvents: 'कोणत्या सोहळ्यास उपस्थित राहणार?',
         optBoth: 'दोन्ही — हळद व विवाह सोहळा',
@@ -1356,14 +1366,24 @@
         optHaldi: 'फक्त हळदी समारंभ (१० फेब्रुवारी)',
         optNo: 'उपस्थित राहू शकणार नाही',
         lblNote: 'शुभेच्छा किंवा निरोप (ऐच्छिक)',
+        phNote: 'नवदाम्पत्यास भावी आयुष्यासाठी हार्दिक शुभेच्छा!',
         btnSubmitRsvp: 'उपस्थिती निश्चित करा',
         rsvpSending: 'पाठवत आहे...',
         rsvpSuccess: 'धन्यवाद! आपली उपस्थिती यशस्वीरित्या नोंदवली गेली आहे.',
+        rsvpFallback: 'उपस्थिती नोंदवण्यासाठी व्हॉट्सॲप उघडत आहे...',
         footerNote: 'आपल्या स्नेहपूर्ण उपस्थितीची व आशीर्वादाची अपेक्षा'
       }
     };
 
     let currentLang = 'en';
+    let micState = 'idle'; // 'idle' | 'listening' | 'unavailable'
+
+    function updateMicButtonLabel() {
+      const dict = translations[currentLang];
+      if (micState === 'listening') micBtn.textContent = dict.micListening;
+      else if (micState === 'unavailable') micBtn.textContent = dict.micUnavailable;
+      else micBtn.textContent = dict.micBtn;
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -1377,19 +1397,28 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
+
+      guestNameInput.placeholder = dict.phName;
+      guestNoteInput.placeholder = dict.phNote;
+      updateMicButtonLabel();
     }
 
     btnEn.addEventListener('click', (e) => { e.stopPropagation(); setLanguage('en'); });
     btnMr.addEventListener('click', (e) => { e.stopPropagation(); setLanguage('mr'); });
 
     /* ================= AUTOMATED RSVP SUBMISSION ================= */
+    function openWhatsAppRsvp(name, guests, events, note) {
+      const msg = `Wedding RSVP — Mahesh & Nikita\nName: ${name}\nGuests: ${guests}\nEvents: ${events}` + (note ? `\nNote: ${note}` : '');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const dict = translations[currentLang];
-      const name = document.getElementById('guestName').value.trim();
+      const name = guestNameInput.value.trim();
       const guests = document.getElementById('guestCount').value;
       const events = document.getElementById('guestEvents').value;
-      const note = document.getElementById('guestNote').value.trim();
+      const note = guestNoteInput.value.trim();
 
       rsvpSubmitBtn.disabled = true;
       rsvpSubmitBtn.textContent = dict.rsvpSending;
@@ -1398,7 +1427,13 @@
 
       if (isSheetConfigured) {
         try {
-          const formData = new URLSearchParams({ name, guests, events, note, timestamp: new Date().toLocaleString('en-IN') });
+          const formData = new URLSearchParams({
+            name,
+            guests,
+            events,
+            note,
+            timestamp: new Date().toLocaleString('en-IN')
+          });
           await fetch(RSVP_SCRIPT_URL, {
             method: 'POST',
             mode: 'no-cors',
@@ -1408,14 +1443,13 @@
           rsvpStatus.className = 'rsvp-status success';
           rsvpForm.reset();
         } catch {
-          rsvpStatus.textContent = dict.rsvpSuccess;
+          openWhatsAppRsvp(name, guests, events, note);
+          rsvpStatus.textContent = dict.rsvpFallback;
           rsvpStatus.className = 'rsvp-status success';
         }
       } else {
-        // Fallback to WhatsApp with filled form details until Google Sheet URL is pasted
-        const msg = `Wedding RSVP — Mahesh & Nikita\nName: ${name}\nGuests: ${guests}\nEvents: ${events}` + (note ? `\nNote: ${note}` : '');
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-        rsvpStatus.textContent = dict.rsvpSuccess;
+        openWhatsAppRsvp(name, guests, events, note);
+        rsvpStatus.textContent = dict.rsvpFallback;
         rsvpStatus.className = 'rsvp-status success';
       }
 
@@ -1478,7 +1512,6 @@
       }
     });
 
-    // Tab-Aware Audio: Pause when tab/app is hidden or phone is locked; resume on return
     function pauseForBackground() {
       if (!bgMusic.paused) bgMusic.pause();
     }
@@ -1656,9 +1689,9 @@
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        micBtn.textContent = currentLang === 'mr'
-          ? 'आता माईकवर फुंकर मारा...'
-          : 'Blow into your mic now...';
+        micState = 'listening';
+        updateMicButtonLabel();
+
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const audioCtx = new AudioCtx();
         const analyser = audioCtx.createAnalyser();
@@ -1667,31 +1700,37 @@
         analyser.fftSize = 256;
         const data = new Uint8Array(analyser.frequencyBinCount);
 
+        function cleanupMic() {
+          stream.getTracks().forEach(t => t.stop());
+          if (audioCtx.state !== 'closed') audioCtx.close().catch(() => {});
+        }
+
         function checkBlow() {
           if (isRevealed) {
-            stream.getTracks().forEach(t => t.stop());
+            cleanupMic();
             return;
           }
           analyser.getByteFrequencyData(data);
           const avg = data.reduce((a, b) => a + b, 0) / data.length;
           if (avg > 42) {
             triggerReveal();
-            stream.getTracks().forEach(t => t.stop());
+            cleanupMic();
           } else {
             requestAnimationFrame(checkBlow);
           }
         }
         checkBlow();
       } catch {
-        micBtn.textContent = currentLang === 'mr'
-          ? 'माईक उपलब्ध नाही — कुठेही टॅप करा'
-          : 'Mic unavailable — tap anywhere';
+        micState = 'unavailable';
+        updateMicButtonLabel();
       }
     });
 
     /* ================= SMART ADD TO CALENDAR ================= */
     calendarBtn.addEventListener('click', () => {
-      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
       if (isIOS) {
         const icsContent = [
           'BEGIN:VCALENDAR',
@@ -1701,4 +1740,59 @@
           'DTSTART:20270211T070000Z',
           'DTEND:20270211T113000Z',
           'SUMMARY:Mahesh & Nikita Wedding',
-          'DESCRIPTION:
+          'DESCRIPTION:Together with their families, Mahesh & Nikita invite you to celebrate their wedding. Muhurat at 12:30 PM IST.',
+          'LOCATION:Balaji Lawns, Bhusawal, Maharashtra',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Mahesh-Nikita-Wedding.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } else {
+        const gcalUrl =
+          'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+          '&text=' + encodeURIComponent('Mahesh & Nikita Wedding') +
+          '&dates=20270211T070000Z/20270211T113000Z' +
+          '&details=' + encodeURIComponent('Together with their families, Mahesh & Nikita invite you to celebrate their wedding. Muhurat at 12:30 PM IST.') +
+          '&location=' + encodeURIComponent('Balaji Lawns, Bhusawal, Maharashtra');
+        window.open(gcalUrl, '_blank', 'noopener');
+      }
+    });
+
+    /* ================= COUNTDOWN TIMER (11 FEB 2027, 12:30 PM IST) ================= */
+    const weddingTimestamp = new Date('2027-02-11T12:30:00+05:30').getTime();
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMins = document.getElementById('cdMins');
+    const cdSecs = document.getElementById('cdSecs');
+
+    function updateCountdown() {
+      const diff = Math.max(0, weddingTimestamp - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      cdDays.textContent = String(days).padStart(2, '0');
+      cdHours.textContent = String(hours).padStart(2, '0');
+      cdMins.textContent = String(mins).padStart(2, '0');
+      cdSecs.textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================= INITIALIZE GLITTER CANVAS ================= */
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
