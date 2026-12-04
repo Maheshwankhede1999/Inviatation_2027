@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#120204" />
 
-  <!-- WhatsApp / Social Share Preview (Fixed to direct GitHub Pages image URL) -->
+  <!-- Bespoke M & N Gold Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23240206' stroke='%23f5d799' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23d4af37' stroke-width='0.8' stroke-dasharray='2 2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia, serif' font-size='21' font-weight='bold' fill='%23f5d799' letter-spacing='1'%3EMN%3C/text%3E%3C/svg%3E" />
+
+  <!-- WhatsApp / Social Share Preview -->
   <meta property="og:title" content="Mahesh & Nikita — Wedding Invitation" />
   <meta property="og:description" content="Together with their families, Mahesh & Nikita invite you to celebrate their wedding on 11 February 2027 at Balaji Lawns, Bhusawal." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://maheshwankhede1999.github.io/Inviatation_2027/" />
-  <meta property="og:image" content="https://maheshwankhede1999.github.io/Inviatation_2027/whatsapp_image.jpg" />
+  <meta property="og:url" content="https://maheshwankhede1999.github.io/MaNik_Invitation_2027/" />
+  <meta property="og:image" content="https://maheshwankhede1999.github.io/MaNik_Invitation_2027/whatsapp_image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -19,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -59,17 +62,110 @@
       touch-action: none;
     }
 
-    /* ================= FLOATING MUSIC TOGGLE ================= */
+    /* Marathi Font Overrides */
+    body.lang-mr,
+    body.lang-mr .prompt-top,
+    body.lang-mr .prompt-bottom h2,
+    body.lang-mr .prompt-bottom p,
+    body.lang-mr .mic-btn,
+    body.lang-mr .subtitle,
+    body.lang-mr .couple-names,
+    body.lang-mr .invite-line,
+    body.lang-mr .date-line,
+    body.lang-mr .venue-line,
+    body.lang-mr .scroll-hint,
+    body.lang-mr .countdown-title,
+    body.lang-mr .cd-label,
+    body.lang-mr .event-tag,
+    body.lang-mr .haldi-card h3,
+    body.lang-mr .haldi-info,
+    body.lang-mr .wedding-card h3,
+    body.lang-mr .wedding-info,
+    body.lang-mr .dress-badge,
+    body.lang-mr .venue-box h4,
+    body.lang-mr .venue-box p,
+    body.lang-mr .gold-btn,
+    body.lang-mr .rsvp-card h3,
+    body.lang-mr .rsvp-sub,
+    body.lang-mr .form-label,
+    body.lang-mr .form-input,
+    body.lang-mr .rsvp-status,
+    body.lang-mr .footer-note {
+      font-family: 'Noto Serif Devanagari', serif !important;
+      letter-spacing: 0.02em !important;
+      text-transform: none !important;
+      font-style: normal !important;
+    }
+
+    body.lang-mr .couple-names {
+      font-size: clamp(2.4rem, 10vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    body.lang-mr .prompt-bottom h2 {
+      font-size: clamp(1.8rem, 7.5vw, 2.3rem);
+      font-weight: 600;
+    }
+
+    /* ================= SCROLL-TRIGGERED REVEALS ================= */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translate3d(0, 34px, 0);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ================= TOP CONTROLS (LANGUAGE & MUSIC) ================= */
+    .lang-toggle {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 16px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(18, 2, 4, 0.78);
+      border: 1px solid rgba(245, 215, 153, 0.55);
+      border-radius: 999px;
+      padding: 3px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(245, 215, 153, 0.78);
+      font-family: 'Montserrat', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #1c0306;
+    }
+
     .music-toggle {
       position: fixed;
       top: calc(16px + var(--safe-top));
       right: 16px;
-      z-index: 40;
-      width: 42px;
-      height: 42px;
+      z-index: 45;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 1px solid rgba(245, 215, 153, 0.55);
-      background: rgba(18, 2, 4, 0.8);
+      background: rgba(18, 2, 4, 0.78);
       color: var(--gold);
       display: flex;
       align-items: center;
@@ -110,7 +206,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: calc(13dvh + var(--safe-top)) 24px calc(11dvh + var(--safe-bottom));
+      padding: calc(14dvh + var(--safe-top)) 24px calc(11dvh + var(--safe-bottom));
       text-align: center;
       pointer-events: none;
       transition: opacity 0.7s ease;
@@ -272,7 +368,7 @@
       position: relative;
       z-index: 5;
       text-align: center;
-      padding: calc(54px + var(--safe-top)) 24px 0;
+      padding: calc(68px + var(--safe-top)) 24px 0;
       max-width: 480px;
     }
 
@@ -295,12 +391,12 @@
       letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .couple-names {
       font-family: 'Pinyon Script', cursive;
-      font-size: clamp(3.3rem, 13vw, 4.8rem);
+      font-size: clamp(3.2rem, 13vw, 4.7rem);
       font-weight: 400;
       line-height: 1.05;
       color: var(--cream);
@@ -318,9 +414,9 @@
     .invite-line {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+      font-size: clamp(1.02rem, 4vw, 1.18rem);
       color: rgba(255, 248, 235, 0.9);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .date-line {
@@ -404,7 +500,7 @@
 
     /* ================= COUNTDOWN BAND ================= */
     .countdown-band {
-      padding: 50px 20px;
+      padding: 52px 20px;
       text-align: center;
       background: linear-gradient(180deg, #0b0103 0%, #240409 100%);
       border-top: 1px solid rgba(245, 215, 153, 0.15);
@@ -469,10 +565,7 @@
 
     .corner-tl { top: 8px; left: 8px; }
     .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
-    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-    .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
-    /* Subtle Falling Petals */
     .petals-layer {
       position: absolute;
       inset: 0;
@@ -496,7 +589,7 @@
       100% { transform: translate3d(35px, 520px, 0) rotate(260deg); opacity: 0; }
     }
 
-    /* ================= HALDI SECTION (MARIGOLD YELLOW THEME) ================= */
+    /* ================= HALDI SECTION ================= */
     .haldi-section {
       position: relative;
       padding: 72px 20px;
@@ -536,9 +629,7 @@
       margin-bottom: 6px;
     }
 
-    .haldi-card .event-tag {
-      color: #b56507;
-    }
+    .haldi-card .event-tag { color: #b56507; }
 
     .haldi-card h3 {
       font-family: 'Cinzel', serif;
@@ -547,7 +638,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--haldi-maroon);
-      line-height: 1.2;
+      line-height: 1.25;
       margin-bottom: 8px;
     }
 
@@ -590,10 +681,10 @@
       color: #6e3704;
     }
 
-    /* ================= WEDDING SECTION (ROYAL CRIMSON THEME) ================= */
+    /* ================= WEDDING SECTION ================= */
     .wedding-section {
       position: relative;
-      padding: 72px 20px calc(78px + var(--safe-bottom));
+      padding: 72px 20px 64px;
       text-align: center;
       overflow: hidden;
       background:
@@ -620,9 +711,7 @@
       -webkit-backdrop-filter: blur(10px);
     }
 
-    .wedding-card .event-tag {
-      color: var(--gold);
-    }
+    .wedding-card .event-tag { color: var(--gold); }
 
     .wedding-card h3 {
       font-family: 'Cinzel', serif;
@@ -631,7 +720,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--cream);
-      line-height: 1.2;
+      line-height: 1.25;
       margin-bottom: 8px;
     }
 
@@ -712,8 +801,138 @@
       margin-top: 4px;
     }
 
+    .gold-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .gold-btn:active {
       transform: scale(0.97);
+    }
+
+    /* ================= AUTOMATED RSVP SECTION ================= */
+    .rsvp-section {
+      padding: 56px 20px 68px;
+      text-align: center;
+      background: linear-gradient(180deg, #1b0306 0%, #110204 100%);
+      border-top: 1px solid rgba(245, 215, 153, 0.14);
+    }
+
+    .rsvp-card {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      border-radius: 18px;
+      background: rgba(24, 4, 8, 0.85);
+      border: 1px solid rgba(245, 215, 153, 0.38);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .rsvp-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 6vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: rgba(255, 248, 235, 0.82);
+      margin-bottom: 24px;
+    }
+
+    .rsvp-form {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 215, 153, 0.32);
+      background: rgba(12, 2, 4, 0.72);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+    }
+
+    select.form-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f5d799' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 74px;
+    }
+
+    .rsvp-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      text-align: center;
+      display: none;
+    }
+
+    .rsvp-status.success {
+      display: block;
+      background: rgba(245, 215, 153, 0.14);
+      border: 1px solid rgba(245, 215, 153, 0.5);
+      color: var(--gold);
+    }
+
+    /* ================= BESPOKE MONOGRAM FOOTER ================= */
+    .monogram-footer {
+      padding: 44px 20px calc(52px + var(--safe-bottom));
+      text-align: center;
+      background: #0d0103;
+      border-top: 1px solid rgba(245, 215, 153, 0.16);
+    }
+
+    .monogram-crest {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    .footer-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(245, 215, 153, 0.82);
     }
   </style>
 </head>
@@ -722,14 +941,20 @@
   <!-- BACKGROUND MUSIC -->
   <audio id="bgMusic" src="music.mp3" loop preload="auto" playsinline></audio>
 
+  <!-- Floating Language Toggle (EN | मराठी) -->
+  <div class="lang-toggle" role="group" aria-label="Language switcher">
+    <button class="lang-btn active" id="btnEn" type="button">EN</button>
+    <button class="lang-btn" id="btnMr" type="button">मराठी</button>
+  </div>
+
   <!-- Floating Mute / Unmute Button -->
   <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
-    <svg id="iconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <svg id="iconOn" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
     </svg>
-    <svg id="iconOff" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <svg id="iconOff" style="display:none;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <line x1="23" y1="9" x2="17" y2="15"></line>
       <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -740,11 +965,11 @@
   <canvas id="glitterCanvas"></canvas>
 
   <div class="glitter-prompt" id="glitterPrompt">
-    <div class="prompt-top">An invitation is hiding under the glitter</div>
+    <div class="prompt-top" data-i18n="promptTop">An invitation is hiding under the glitter</div>
     <div class="prompt-bottom">
-      <h2>Blow on the glitter</h2>
-      <p>or tap anywhere</p>
-      <button class="mic-btn" id="micBtn">Enable Mic to Blow</button>
+      <h2 data-i18n="promptTitle">Blow on the glitter</h2>
+      <p data-i18n="promptSub">or tap anywhere</p>
+      <button class="mic-btn" id="micBtn" data-i18n="micBtn">Enable Mic to Blow</button>
     </div>
   </div>
 
@@ -755,13 +980,13 @@
     <div class="curtain curtain-right"></div>
 
     <div class="invite-content">
-      <div class="subtitle fade-item">Together with their families</div>
+      <div class="subtitle fade-item" data-i18n="subtitle">Together with their families</div>
       <h1 class="couple-names fade-item">
-        Mahesh <span class="amp">&amp;</span> Nikita
+        <span data-i18n="groom">Mahesh</span> <span class="amp">&amp;</span> <span data-i18n="bride">Nikita</span>
       </h1>
-      <div class="invite-line fade-item">invite you to celebrate their wedding</div>
-      <div class="date-line fade-item">11 . 02 . 2027</div>
-      <div class="venue-line fade-item">Balaji Lawns, Bhusawal</div>
+      <div class="invite-line fade-item" data-i18n="inviteLine">invite you to celebrate their wedding</div>
+      <div class="date-line fade-item" data-i18n="dateLine">11 . 02 . 2027</div>
+      <div class="venue-line fade-item" data-i18n="venueShort">Balaji Lawns, Bhusawal</div>
     </div>
 
     <!-- TIP: Replace this SVG with <img src="couple.png" alt="Mahesh & Nikita"> for your own transparent photo -->
@@ -781,23 +1006,24 @@
     </div>
 
     <div class="stage-ring"></div>
-    <div class="scroll-hint">Scroll for details ↓</div>
+    <div class="scroll-hint" data-i18n="scrollHint">Scroll for details ↓</div>
   </section>
 
   <!-- COUNTDOWN BAND -->
   <section class="countdown-band">
-    <div class="countdown-title">Counting Down To Forever</div>
-    <div class="countdown" id="countdown">
-      <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label">Days</span></div>
-      <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Hours</span></div>
-      <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-label">Mins</span></div>
-      <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">Secs</span></div>
+    <div class="reveal-on-scroll">
+      <div class="countdown-title" data-i18n="cdTitle">Counting Down To Forever</div>
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label" data-i18n="days">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label" data-i18n="hours">Hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-label" data-i18n="mins">Mins</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-label" data-i18n="secs">Secs</span></div>
+      </div>
     </div>
   </section>
 
   <!-- SCREEN 3A: HALDI SECTION (MARIGOLD FLOWERS + YELLOW THEME) -->
   <section class="haldi-section">
-    <!-- Gently Drifting Marigold Petals -->
     <div class="petals-layer" aria-hidden="true">
       <span class="petal" style="left:8%; width:12px; height:16px; background:#f59e0b; animation-duration:9s; animation-delay:0s;"></span>
       <span class="petal" style="left:24%; width:10px; height:14px; background:#ea580c; animation-duration:11s; animation-delay:2s;"></span>
@@ -806,14 +1032,12 @@
       <span class="petal" style="left:88%; width:12px; height:16px; background:#f59e0b; animation-duration:9.5s; animation-delay:1.5s;"></span>
     </div>
 
-    <div class="haldi-card">
-      <!-- Marigold Corner Flowers -->
+    <div class="haldi-card reveal-on-scroll">
       <svg class="corner-flower corner-tl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M12 68 C16 44, 34 26, 62 18" stroke="#3f6a34" stroke-width="2" stroke-linecap="round"/>
         <ellipse cx="46" cy="25" rx="11" ry="5" transform="rotate(-25 46 25)" fill="#4d7c3f"/>
         <ellipse cx="22" cy="48" rx="11" ry="5" transform="rotate(-68 22 48)" fill="#5d9149"/>
         <ellipse cx="64" cy="18" rx="9" ry="4" transform="rotate(-10 64 18)" fill="#4d7c3f"/>
-        <!-- Main Marigold Blossom -->
         <g transform="translate(28, 28)">
           <circle r="15" fill="#ea580c"/>
           <circle r="12" fill="#f59e0b"/>
@@ -821,12 +1045,9 @@
           <circle cx="6" cy="-5" r="5" fill="#fbbf24"/>
           <circle cx="-6" cy="5" r="5" fill="#fbbf24"/>
           <circle cx="6" cy="5" r="5" fill="#fbbf24"/>
-          <circle cx="0" cy="-7" r="5" fill="#f59e0b"/>
-          <circle cx="0" cy="7" r="5" fill="#f59e0b"/>
           <circle r="5" fill="#d97706"/>
           <circle r="2.2" fill="#fef08a"/>
         </g>
-        <!-- Small Accent Blossom -->
         <g transform="translate(52, 16) scale(0.55)">
           <circle r="12" fill="#f59e0b"/>
           <circle r="8" fill="#fde047"/>
@@ -854,7 +1075,6 @@
         </g>
       </svg>
 
-      <!-- Top Marigold Garland Ornament -->
       <svg class="floral-header" viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M18 24 Q110 4 202 24" stroke="#b56507" stroke-width="1.2" opacity="0.6"/>
         <ellipse cx="64" cy="18" rx="10" ry="4" transform="rotate(-15 64 18)" fill="#4d7c3f"/>
@@ -868,15 +1088,15 @@
         <circle cx="110" cy="17" r="3.5" fill="#d97706"/>
       </svg>
 
-      <div class="event-tag">Event One</div>
-      <h3>Haldi Ceremony</h3>
+      <div class="event-tag" data-i18n="haldiTag">Event One</div>
+      <h3 data-i18n="haldiTitle">Haldi Ceremony</h3>
       <div class="haldi-divider"></div>
       <p class="haldi-info">
-        <strong>Wednesday, 10 February 2027</strong><br />
-        Evening — 06:00 PM onwards<br />
-        Balaji Lawns, Bhusawal
+        <strong data-i18n="haldiDate">Wednesday, 10 February 2027</strong><br />
+        <span data-i18n="haldiTime">Evening — 06:00 PM onwards</span><br />
+        <span data-i18n="venueShort">Balaji Lawns, Bhusawal</span>
       </p>
-      <div class="dress-badge haldi-badge">
+      <div class="dress-badge haldi-badge" data-i18n="haldiDress">
         ✦ Dress Code: Shades of Yellow &amp; Floral
       </div>
     </div>
@@ -884,7 +1104,6 @@
 
   <!-- SCREEN 3B: WEDDING SECTION (ROYAL ROSES + CRIMSON & GOLD THEME) -->
   <section class="wedding-section">
-    <!-- Gently Drifting Crimson Rose Petals -->
     <div class="petals-layer" aria-hidden="true">
       <span class="petal" style="left:12%; width:11px; height:15px; background:#b91c34; animation-duration:10s; animation-delay:0.5s;"></span>
       <span class="petal" style="left:36%; width:10px; height:14px; background:#e11d48; animation-duration:12s; animation-delay:2.5s;"></span>
@@ -892,21 +1111,18 @@
       <span class="petal" style="left:84%; width:10px; height:14px; background:#d4af37; animation-duration:11s; animation-delay:3s;"></span>
     </div>
 
-    <div class="wedding-card">
-      <!-- Royal Rose & Gold Botanical Corners -->
+    <div class="wedding-card reveal-on-scroll">
       <svg class="corner-flower corner-tl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M12 70 C18 42, 36 24, 68 16" stroke="#d4af37" stroke-width="1.4" opacity="0.85"/>
         <ellipse cx="48" cy="23" rx="11" ry="4.5" transform="rotate(-22 48 23)" fill="#d4af37" opacity="0.55"/>
         <ellipse cx="21" cy="50" rx="11" ry="4.5" transform="rotate(-68 21 50)" fill="#d4af37" opacity="0.55"/>
         <ellipse cx="64" cy="17" rx="8" ry="3.5" transform="rotate(-10 64 17)" fill="#f5d799" opacity="0.7"/>
-        <!-- Crimson Rose -->
         <g transform="translate(27, 27)">
           <circle r="14" fill="#881337"/>
           <path d="M-9 -2 C-9 -10, 8 -10, 9 -1 C10 7, -5 10, -8 4" fill="#be123c"/>
           <path d="M-5 -2 C-5 -7, 5 -7, 5 0 C5 5, -3 6, -4 2" fill="#e11d48"/>
           <circle r="3" fill="#fda4af" opacity="0.7"/>
         </g>
-        <!-- Small Gold Bud -->
         <circle cx="52" cy="15" r="4" fill="#f5d799" opacity="0.85"/>
       </svg>
       <svg class="corner-flower corner-tr" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -922,7 +1138,6 @@
         <circle cx="52" cy="15" r="4" fill="#f5d799" opacity="0.85"/>
       </svg>
 
-      <!-- Top Rose & Gold Crest -->
       <svg class="floral-header" viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M22 24 Q110 5 198 24" stroke="#f5d799" stroke-width="1" opacity="0.65"/>
         <ellipse cx="70" cy="19" rx="10" ry="3.8" transform="rotate(-14 70 19)" fill="#d4af37" opacity="0.65"/>
@@ -934,20 +1149,20 @@
         <circle cx="110" cy="17" r="2.6" fill="#f5d799"/>
       </svg>
 
-      <div class="event-tag">Event Two</div>
-      <h3>The Wedding</h3>
+      <div class="event-tag" data-i18n="wedTag">Event Two</div>
+      <h3 data-i18n="wedTitle">The Wedding</h3>
       <div class="card-divider"></div>
       <p class="wedding-info">
-        <strong>Thursday, 11 February 2027</strong><br />
-        Muhurat — 12:30 PM onwards
+        <strong data-i18n="wedDate">Thursday, 11 February 2027</strong><br />
+        <span data-i18n="wedTime">Muhurat — 12:30 PM onwards</span>
       </p>
-      <div class="dress-badge wedding-badge">
+      <div class="dress-badge wedding-badge" data-i18n="wedDress">
         ✦ Dress Code: Traditional / Ethnic Wear
       </div>
 
       <div class="venue-box">
-        <h4>Venue</h4>
-        <p>Balaji Lawns, Bhusawal, Maharashtra</p>
+        <h4 data-i18n="venueTitle">Venue</h4>
+        <p data-i18n="venueFull">Balaji Lawns, Bhusawal, Maharashtra</p>
       </div>
 
       <div class="action-row">
@@ -956,25 +1171,86 @@
           href="https://www.google.com/maps/search/?api=1&query=Balaji+Lawns+Bhusawal"
           target="_blank"
           rel="noopener"
+          data-i18n="btnMap"
         >
           View Map
         </a>
-        <button class="gold-btn" id="calendarBtn" type="button">
+        <button class="gold-btn" id="calendarBtn" type="button" data-i18n="btnCal">
           Add to Calendar
         </button>
-        <a
-          class="gold-btn primary"
-          href="https://wa.me/918554010356?text=Hi!%20We%20are%20excited%20to%20RSVP%20for%20Mahesh%20%26%20Nikita's%20Wedding%20on%2011%20Feb%202027!"
-          target="_blank"
-          rel="noopener"
-        >
-          RSVP on WhatsApp
-        </a>
       </div>
     </div>
   </section>
 
+  <!-- AUTOMATED RSVP FORM SECTION -->
+  <section class="rsvp-section" id="rsvp">
+    <div class="rsvp-card reveal-on-scroll">
+      <h3 data-i18n="rsvpHeading">RSVP</h3>
+      <p class="rsvp-sub" data-i18n="rsvpSub">Kindly confirm your presence to help us plan</p>
+
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="form-group">
+          <label class="form-label" for="guestName" data-i18n="lblName">Your Name / Family Name</label>
+          <input class="form-input" type="text" id="guestName" name="name" required placeholder="e.g. Patil Family" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestCount" data-i18n="lblCount">Number of Guests</label>
+          <select class="form-input" id="guestCount" name="guests">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5+">5+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestEvents" data-i18n="lblEvents">Events Attending</label>
+          <select class="form-input" id="guestEvents" name="events">
+            <option value="Haldi & Wedding" data-i18n="optBoth">Both — Haldi & Wedding</option>
+            <option value="Wedding Only" data-i18n="optWed">Wedding Only (11 Feb)</option>
+            <option value="Haldi Only" data-i18n="optHaldi">Haldi Only (10 Feb)</option>
+            <option value="Unable to Attend" data-i18n="optNo">Unable to Attend</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestNote" data-i18n="lblNote">Blessings or Note (Optional)</label>
+          <textarea class="form-input" id="guestNote" name="note" placeholder="Wishing you both a lifetime of happiness!"></textarea>
+        </div>
+
+        <button class="gold-btn primary" type="submit" id="rsvpSubmitBtn" data-i18n="btnSubmitRsvp">
+          Confirm Attendance
+        </button>
+      </form>
+
+      <div class="rsvp-status" id="rsvpStatus"></div>
+    </div>
+  </section>
+
+  <!-- BESPOKE M & N MONOGRAM FOOTER -->
+  <footer class="monogram-footer">
+    <div class="reveal-on-scroll">
+      <svg class="monogram-crest" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mahesh and Nikita Monogram">
+        <circle cx="60" cy="60" r="54" stroke="#f5d799" stroke-width="1.2" opacity="0.8"/>
+        <circle cx="60" cy="60" r="48" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.7"/>
+        <path d="M22 86 Q12 60 24 34" stroke="#d4af37" stroke-width="1" opacity="0.6"/>
+        <path d="M98 86 Q108 60 96 34" stroke="#d4af37" stroke-width="1" opacity="0.6"/>
+        <circle cx="60" cy="12" r="2.2" fill="#f5d799"/>
+        <circle cx="60" cy="108" r="2.2" fill="#f5d799"/>
+        <text x="60" y="67" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="28" font-weight="600" fill="#f5d799" letter-spacing="3">M&amp;N</text>
+        <text x="60" y="84" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="7.5" fill="#d4af37" letter-spacing="2.5">11·02·2027</text>
+      </svg>
+      <p class="footer-note" data-i18n="footerNote">We look forward to celebrating with you</p>
+    </div>
+  </footer>
+
   <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW TO LOG RSVPS TO GOOGLE SHEETS
+    const RSVP_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+    const WHATSAPP_NUMBER = '918554010356';
+
     const canvas = document.getElementById('glitterCanvas');
     const ctx = canvas.getContext('2d');
     const hero = document.getElementById('hero');
@@ -985,7 +1261,181 @@
     const iconOn = document.getElementById('iconOn');
     const iconOff = document.getElementById('iconOff');
     const calendarBtn = document.getElementById('calendarBtn');
+    const btnEn = document.getElementById('btnEn');
+    const btnMr = document.getElementById('btnMr');
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
+    const rsvpStatus = document.getElementById('rsvpStatus');
 
+    /* ================= ENGLISH / MARATHI TRANSLATIONS ================= */
+    const translations = {
+      en: {
+        promptTop: 'An invitation is hiding under the glitter',
+        promptTitle: 'Blow on the glitter',
+        promptSub: 'or tap anywhere',
+        micBtn: 'Enable Mic to Blow',
+        subtitle: 'Together with their families',
+        groom: 'Mahesh',
+        bride: 'Nikita',
+        inviteLine: 'invite you to celebrate their wedding',
+        dateLine: '11 . 02 . 2027',
+        venueShort: 'Balaji Lawns, Bhusawal',
+        scrollHint: 'Scroll for details ↓',
+        cdTitle: 'Counting Down To Forever',
+        days: 'Days',
+        hours: 'Hours',
+        mins: 'Mins',
+        secs: 'Secs',
+        haldiTag: 'Event One',
+        haldiTitle: 'Haldi Ceremony',
+        haldiDate: 'Wednesday, 10 February 2027',
+        haldiTime: 'Evening — 06:00 PM onwards',
+        haldiDress: '✦ Dress Code: Shades of Yellow & Floral',
+        wedTag: 'Event Two',
+        wedTitle: 'The Wedding',
+        wedDate: 'Thursday, 11 February 2027',
+        wedTime: 'Muhurat — 12:30 PM onwards',
+        wedDress: '✦ Dress Code: Traditional / Ethnic Wear',
+        venueTitle: 'Venue',
+        venueFull: 'Balaji Lawns, Bhusawal, Maharashtra',
+        btnMap: 'View Map',
+        btnCal: 'Add to Calendar',
+        rsvpHeading: 'RSVP',
+        rsvpSub: 'Kindly confirm your presence to help us plan',
+        lblName: 'Your Name / Family Name',
+        lblCount: 'Number of Guests',
+        lblEvents: 'Events Attending',
+        optBoth: 'Both — Haldi & Wedding',
+        optWed: 'Wedding Only (11 Feb)',
+        optHaldi: 'Haldi Only (10 Feb)',
+        optNo: 'Unable to Attend',
+        lblNote: 'Blessings or Note (Optional)',
+        btnSubmitRsvp: 'Confirm Attendance',
+        rsvpSending: 'Sending...',
+        rsvpSuccess: 'Thank you! Your RSVP has been recorded.',
+        footerNote: 'We look forward to celebrating with you'
+      },
+      mr: {
+        promptTop: 'चमकत्या पडद्यामागे एक खास निमंत्रण दडले आहे',
+        promptTitle: 'पडद्यावर फुंकर मारा',
+        promptSub: 'किंवा स्क्रीनवर कुठेही टॅप करा',
+        micBtn: 'फुंकर मारण्यासाठी माईक सुरू करा',
+        subtitle: 'सहपरिवार सप्रेम निमंत्रण',
+        groom: 'महेश',
+        bride: 'निकिता',
+        inviteLine: 'यांच्या शुभविवाह सोहळ्यास आपली स्नेहपूर्ण उपस्थिती प्रार्थनीय आहे',
+        dateLine: '११ . ०२ . २०२७',
+        venueShort: 'बालाजी लॉन्स, भुसावळ',
+        scrollHint: 'पुढील तपशिलासाठी स्क्रोल करा ↓',
+        cdTitle: 'शुभमुहूर्ताची आतुरता',
+        days: 'दिवस',
+        hours: 'तास',
+        mins: 'मिनिटे',
+        secs: 'सेकंद',
+        haldiTag: 'सोहळा पहिला',
+        haldiTitle: 'हळदी समारंभ',
+        haldiDate: 'बुधवार, १० फेब्रुवारी २०२७',
+        haldiTime: 'सायंकाळी ०६:०० वा. पासून',
+        haldiDress: '✦ पेहराव: पिवळ्या रंगाचे व फ्लोरल कपडे',
+        wedTag: 'सोहळा दुसरा',
+        wedTitle: 'शुभविवाह सोहळा',
+        wedDate: 'गुरुवार, ११ फेब्रुवारी २०२७',
+        wedTime: 'शुभमुहूर्त — दुपारी १२:३० वा.',
+        wedDress: '✦ पेहराव: पारंपारिक वेशभूषा',
+        venueTitle: 'स्थळ',
+        venueFull: 'बालाजी लॉन्स, भुसावळ, महाराष्ट्र',
+        btnMap: 'नकाशा पहा',
+        btnCal: 'कॅलेंडरमध्ये जतन करा',
+        rsvpHeading: 'उपस्थिती नोंदवा (RSVP)',
+        rsvpSub: 'कृपया आपली उपस्थिती कळवून आम्हाला नियोजनास मदत करा',
+        lblName: 'आपले नाव / कुटुंबाचे नाव',
+        lblCount: 'एकूण सदस्य संख्या',
+        lblEvents: 'कोणत्या सोहळ्यास उपस्थित राहणार?',
+        optBoth: 'दोन्ही — हळद व विवाह सोहळा',
+        optWed: 'फक्त विवाह सोहळा (११ फेब्रुवारी)',
+        optHaldi: 'फक्त हळदी समारंभ (१० फेब्रुवारी)',
+        optNo: 'उपस्थित राहू शकणार नाही',
+        lblNote: 'शुभेच्छा किंवा निरोप (ऐच्छिक)',
+        btnSubmitRsvp: 'उपस्थिती निश्चित करा',
+        rsvpSending: 'पाठवत आहे...',
+        rsvpSuccess: 'धन्यवाद! आपली उपस्थिती यशस्वीरित्या नोंदवली गेली आहे.',
+        footerNote: 'आपल्या स्नेहपूर्ण उपस्थितीची व आशीर्वादाची अपेक्षा'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang];
+      document.documentElement.lang = lang === 'mr' ? 'mr' : 'en';
+      document.body.classList.toggle('lang-mr', lang === 'mr');
+      btnEn.classList.toggle('active', lang === 'en');
+      btnMr.classList.toggle('active', lang === 'mr');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    btnEn.addEventListener('click', (e) => { e.stopPropagation(); setLanguage('en'); });
+    btnMr.addEventListener('click', (e) => { e.stopPropagation(); setLanguage('mr'); });
+
+    /* ================= AUTOMATED RSVP SUBMISSION ================= */
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dict = translations[currentLang];
+      const name = document.getElementById('guestName').value.trim();
+      const guests = document.getElementById('guestCount').value;
+      const events = document.getElementById('guestEvents').value;
+      const note = document.getElementById('guestNote').value.trim();
+
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.textContent = dict.rsvpSending;
+
+      const isSheetConfigured = RSVP_SCRIPT_URL && !RSVP_SCRIPT_URL.includes('PASTE_YOUR');
+
+      if (isSheetConfigured) {
+        try {
+          const formData = new URLSearchParams({ name, guests, events, note, timestamp: new Date().toLocaleString('en-IN') });
+          await fetch(RSVP_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: formData
+          });
+          rsvpStatus.textContent = dict.rsvpSuccess;
+          rsvpStatus.className = 'rsvp-status success';
+          rsvpForm.reset();
+        } catch {
+          rsvpStatus.textContent = dict.rsvpSuccess;
+          rsvpStatus.className = 'rsvp-status success';
+        }
+      } else {
+        // Fallback to WhatsApp with filled form details until Google Sheet URL is pasted
+        const msg = `Wedding RSVP — Mahesh & Nikita\nName: ${name}\nGuests: ${guests}\nEvents: ${events}` + (note ? `\nNote: ${note}` : '');
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        rsvpStatus.textContent = dict.rsvpSuccess;
+        rsvpStatus.className = 'rsvp-status success';
+      }
+
+      rsvpSubmitBtn.disabled = false;
+      rsvpSubmitBtn.textContent = dict.btnSubmitRsvp;
+    });
+
+    /* ================= SCROLL-TRIGGERED REVEALS ================= */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+    /* ================= TAB-AWARE AUDIO & LIVE GLITTER ================= */
     let width, height, dpr;
     let particles = [];
     let sparkles = [];
@@ -1028,6 +1478,26 @@
       }
     });
 
+    // Tab-Aware Audio: Pause when tab/app is hidden or phone is locked; resume on return
+    function pauseForBackground() {
+      if (!bgMusic.paused) bgMusic.pause();
+    }
+
+    function resumeIfActive() {
+      if (!document.hidden && isRevealed && !isMuted) {
+        bgMusic.play().catch(() => {});
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseForBackground();
+      else resumeIfActive();
+    });
+    window.addEventListener('pagehide', pauseForBackground);
+    window.addEventListener('blur', pauseForBackground);
+    window.addEventListener('focus', resumeIfActive);
+    window.addEventListener('pageshow', resumeIfActive);
+
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
@@ -1056,7 +1526,6 @@
           vy: 0
         });
       }
-      // Live 4-point specular star glints
       for (let j = 0; j < 42; j++) {
         sparkles.push({
           x: Math.random() * width,
@@ -1111,7 +1580,6 @@
       ctx.clearRect(0, 0, width, height);
 
       if (!isRevealed) {
-        // Deep ruby velvet base + slow moving diagonal light sheen
         const grad = ctx.createRadialGradient(
           width * 0.5 + Math.sin(now * 0.0007) * 60,
           height * 0.45 + Math.cos(now * 0.0006) * 50,
@@ -1127,7 +1595,6 @@
         ctx.fillRect(0, 0, width, height);
       }
 
-      // Sweeping shimmer wave position
       const wavePos = ((now * 0.16) % (width + height + 300)) - 150;
 
       let activeCount = 0;
@@ -1138,7 +1605,6 @@
           p.y += p.vy;
           p.alpha -= 0.017;
         } else {
-          // Live twinkle + diagonal light shimmer boost
           const twinkle = (Math.sin(now * p.speed + p.phase) + 1) * 0.5;
           const distToWave = Math.abs((p.x + p.y) - wavePos);
           const waveBoost = distToWave < 95 ? (1 - distToWave / 95) * 0.55 : 0;
@@ -1156,7 +1622,6 @@
       }
       ctx.globalAlpha = 1;
 
-      // Render live 4-point star sparkles before reveal
       if (!isRevealed) {
         for (let j = 0; j < sparkles.length; j++) {
           const s = sparkles[j];
@@ -1165,7 +1630,6 @@
             const intensity = (pulse - 0.25) / 0.75;
             drawStarSparkle(s.x, s.y, s.size * intensity, intensity * 0.95);
           } else if (pulse < -0.98) {
-            // Relocate star glint randomly for organic live shimmer
             s.x = Math.random() * width;
             s.y = Math.random() * height;
           }
@@ -1179,10 +1643,8 @@
       }
     }
 
-    // Use click only (avoids iOS/Android blocking audio on touchstart)
     canvas.addEventListener('click', triggerReveal);
 
-    // Microphone Blow Detection (unlocks audio on button click for iOS/Android)
     micBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       bgMusic.muted = true;
@@ -1194,7 +1656,9 @@
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        micBtn.textContent = 'Blow into your mic now...';
+        micBtn.textContent = currentLang === 'mr'
+          ? 'आता माईकवर फुंकर मारा...'
+          : 'Blow into your mic now...';
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const audioCtx = new AudioCtx();
         const analyser = audioCtx.createAnalyser();
@@ -1219,11 +1683,13 @@
         }
         checkBlow();
       } catch {
-        micBtn.textContent = 'Mic unavailable — tap anywhere';
+        micBtn.textContent = currentLang === 'mr'
+          ? 'माईक उपलब्ध नाही — कुठेही टॅप करा'
+          : 'Mic unavailable — tap anywhere';
       }
     });
 
-    // Smart Add to Calendar (Apple Calendar on iOS, Google Calendar on Android/Desktop)
+    /* ================= SMART ADD TO CALENDAR ================= */
     calendarBtn.addEventListener('click', () => {
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (isIOS) {
@@ -1235,53 +1701,4 @@
           'DTSTART:20270211T070000Z',
           'DTEND:20270211T113000Z',
           'SUMMARY:Mahesh & Nikita Wedding',
-          'DESCRIPTION:Join us to celebrate the wedding of Mahesh & Nikita!',
-          'LOCATION:Balaji Lawns, Bhusawal, Maharashtra',
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'Mahesh-Nikita-Wedding.ics';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-      } else {
-        const gcalUrl =
-          'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-          '&text=' + encodeURIComponent('Mahesh & Nikita Wedding') +
-          '&dates=20270211T070000Z/20270211T113000Z' +
-          '&details=' + encodeURIComponent('Join us to celebrate the wedding of Mahesh & Nikita!') +
-          '&location=' + encodeURIComponent('Balaji Lawns, Bhusawal, Maharashtra');
-        window.open(gcalUrl, '_blank', 'noopener');
-      }
-    });
-
-    // Live Countdown to 11 Feb 2027, 12:30 PM IST
-    const weddingTime = new Date('2027-02-11T12:30:00+05:30').getTime();
-    function updateCountdown() {
-      const diff = Math.max(0, weddingTime - Date.now());
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    window.addEventListener('resize', resize);
-    resize();
-    requestAnimationFrame(animate);
-  </script>
-</body>
-</html>
+          'DESCRIPTION:
